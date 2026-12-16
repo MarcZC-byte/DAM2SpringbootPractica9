@@ -46,7 +46,34 @@ public class TestPractica9 {
 
         System.out.println("Consulta 1");
         for (Object[] fila : consultas.consultaUno()) {
-            System.out.println("Personaje: "+ fila[0]);
+            System.out.println("Personaje: "+ fila[0] + ", Semilla: " + fila[1] + ", Piso Alcanzado: " + fila[2]);
         }
+
+        System.out.println("Consulta 2");
+        for (Object[] fila : consultas.consultaDos()) {
+            System.out.println("Semilla: "+ fila[0] + ", Nombre: " + fila[1] + ", Piso Recogido: " + fila[2] + ", Orden: " + fila[3]);
+        }
+
+        System.out.println("Consulta 3");
+        for (Object[] fila : consultas.consultaTres()) {
+            System.out.println("Nombre: " + fila[0] + ", Veces Recogido: " + fila[1]);
+        }
+
+        System.out.println("Consulta 4");
+        for (Object[] fila : consultas.consultaCuatro()) {
+            System.out.println("Nombre: " + fila[0] + ", Partidas Jugadas: " + fila[1]  + ", Partidas finalizadas: " + fila[2]);
+        }
+
+
+        System.out.println("Consulta 5");
+        for (Object[] fila : consultas.consultaCinco()) {
+            System.out.println("Objeto: " + fila[0] + ", Personaje: " + fila[1] + ", Piso Recogido: " + fila[2]);
+        }
+
+        System.out.println("Consulta 6");
+        for (Object[] fila : consultas.consultaSeis()) {
+            System.out.println("Juego: " + fila[0] + ", Partidas: " + fila[1]);
+        }
+
     }
 }
