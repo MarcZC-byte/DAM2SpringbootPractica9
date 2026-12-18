@@ -24,16 +24,18 @@ public class Consultas {
                 .getResultList();
     }
 
-    public List<Object[]> consultaDos(){
+    public List<Object[]> consultaDos(String seed){
         return entityManager
                 .createQuery(
                         "SELECT p.semilla, o.nombre, or.pisoRecogido, or.orden " +
                                 "FROM ObjetoRecogido or " +
                                 "JOIN or.objeto o " +
                                 "JOIN or.partida p " +
+                                "WHERE p.semilla = :seed " +
                                 "ORDER BY p.semilla, or.orden",
                         Object[].class
-                ).getResultList();
+                ).setParameter("seed",seed)
+                .getResultList();
     }
 
     public List<Object[]> consultaTres(){

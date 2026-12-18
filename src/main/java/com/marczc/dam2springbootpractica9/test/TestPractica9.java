@@ -50,7 +50,7 @@ public class TestPractica9 {
         }
 
         System.out.println("Consulta 2");
-        for (Object[] fila : consultas.consultaDos()) {
+        for (Object[] fila : consultas.consultaDos("AB12CD34")) {
             System.out.println("Semilla: "+ fila[0] + ", Nombre: " + fila[1] + ", Piso Recogido: " + fila[2] + ", Orden: " + fila[3]);
         }
 
