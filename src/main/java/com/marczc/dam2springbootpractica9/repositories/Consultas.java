@@ -30,7 +30,7 @@ public class Consultas {
                         "SELECT p.semilla, o.nombre, or.pisoRecogido, or.orden " +
                                 "FROM ObjetoRecogido or " +
                                 "JOIN or.objeto o " +
-                                "JOIN or.partida p " +
+                                "JOIN or.partida p  " +
                                 "WHERE p.semilla = :seed " +
                                 "ORDER BY p.semilla, or.orden",
                         Object[].class
@@ -41,10 +41,9 @@ public class Consultas {
     public List<Object[]> consultaTres(){
         return entityManager
                 .createQuery(
-                        "SELECT o.nombre, COUNT(o.nombre) as recogido " +
+                        "SELECT or.objeto.nombre, COUNT(or.objeto) as recogido " +
                                 "FROM ObjetoRecogido or " +
-                                "JOIN or.objeto o " +
-                                "GROUP BY o.id " +
+                                "GROUP BY or.objeto " +
                                 "ORDER BY recogido DESC",
                         Object[].class
                 ).getResultList();
